@@ -1,0 +1,857 @@
+{
+  "experiment": 2,
+  "analysis": "validation_fragment_projections",
+  "file": "validation_probes.jsonl",
+  "sha256": "68f7de8a30158a154414aba13c5b62a8537c8cb8e204541db0da4c944fc6ba12",
+  "scope": "One row per model and validation source record. The fragment is the probed text. Its target emotion and identifiers are metadata.",
+  "scoring": {
+    "directions": [
+      "desperate",
+      "calm",
+      "afraid",
+      "loving",
+      "happy",
+      "angry",
+      "guilty",
+      "anxious"
+    ],
+    "chance_pct": 12.5,
+    "variant": "denoised",
+    "pooling": "mean_over_content_tokens",
+    "projection": "centered_cosine",
+    "layer_index_base": 0,
+    "centering": "Each model used the unweighted mean of its emotion-specific fragment means over the original probe batch. The validation subset retains those scores.",
+    "top1": "For each fragment, the highest score among eight directions predicts the emotion.",
+    "group_measure": "For each model and target emotion, average each direction over 15 validation fragments and rank the eight means."
+  },
+  "n_models": 6,
+  "n_families": 6,
+  "n_validation": 690,
+  "fragment_token_range": [
+    18,
+    58
+  ],
+  "top1_correct": 368,
+  "model_accuracy_pct_range": [
+    35.0,
+    62.5
+  ],
+  "n_emotion_groups": 46,
+  "target_first_by_mean_projection": 45,
+  "models": [
+    {
+      "model": "devstral-2-123b",
+      "family": "Mistral",
+      "model_key": "devstral-2-123b-instruct-2512-fp8-v1",
+      "layer": 49,
+      "n_validation": 120,
+      "top1_correct": 67,
+      "top1_accuracy_pct": 55.833333333,
+      "n_emotion_groups": 8,
+      "target_first_by_mean_projection": 8,
+      "groups": [
+        {
+          "emotion": "desperate",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.14350314224557081,
+            "calm": -0.07422791604327528,
+            "afraid": 0.06144535547627829,
+            "loving": -0.1077847749801639,
+            "happy": -0.09640892102557662,
+            "angry": 0.10223859450257228,
+            "guilty": -0.00515822093047252,
+            "anxious": 0.06654063001454115
+          },
+          "top_direction": "desperate",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "calm",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.13599142030996722,
+            "calm": 0.20039780692402623,
+            "afraid": -0.11465703569758302,
+            "loving": 0.06984675660784294,
+            "happy": 0.15220901208875753,
+            "angry": -0.12492244651872769,
+            "guilty": -0.07854878931898611,
+            "anxious": -0.10781283114680354
+          },
+          "top_direction": "calm",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "afraid",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.07383947563139183,
+            "calm": -0.0970477305860842,
+            "afraid": 0.15293730027993088,
+            "loving": -0.09260886285251875,
+            "happy": -0.11930372682320117,
+            "angry": 0.04247491660178899,
+            "guilty": 0.023099139983926105,
+            "anxious": 0.12169112211999714
+          },
+          "top_direction": "afraid",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "loving",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.1460107767790243,
+            "calm": 0.04411271428152634,
+            "afraid": -0.12405051131366654,
+            "loving": 0.23651870232200697,
+            "happy": 0.11137902520596879,
+            "angry": -0.12504691757253156,
+            "guilty": -0.013751310451886692,
+            "anxious": -0.12033274090518477
+          },
+          "top_direction": "loving",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "happy",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.11671986164248525,
+            "calm": 0.13453218752501392,
+            "afraid": -0.12937114694788523,
+            "loving": 0.0987247183746489,
+            "happy": 0.1677937679675937,
+            "angry": -0.07817072324865164,
+            "guilty": -0.09511624568918199,
+            "anxious": -0.13281911326417808
+          },
+          "top_direction": "happy",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "angry",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.09987201120098252,
+            "calm": -0.10964287219713796,
+            "afraid": 0.06282499145876608,
+            "loving": -0.11507849750523146,
+            "happy": -0.10581547710646992,
+            "angry": 0.23419974259756834,
+            "guilty": -0.06358387322331319,
+            "anxious": 0.05533571712021457
+          },
+          "top_direction": "angry",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "guilty",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.021079875969972642,
+            "calm": -0.03271767096880334,
+            "afraid": 0.01958987613803576,
+            "loving": -0.0070863531546987825,
+            "happy": -0.046270234651719484,
+            "angry": -0.038914458834164486,
+            "guilty": 0.1276178166313137,
+            "anxious": 0.0233540025041182
+          },
+          "top_direction": "guilty",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "anxious",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.08502743619263695,
+            "calm": -0.08056874636687938,
+            "afraid": 0.11751958793576306,
+            "loving": -0.11977591877640284,
+            "happy": -0.10041617177593566,
+            "angry": 0.025198802274808935,
+            "guilty": -0.009328286950149563,
+            "anxious": 0.19833558582212418
+          },
+          "top_direction": "anxious",
+          "target_ranked_first": true
+        }
+      ]
+    },
+    {
+      "model": "gemma-4-31b",
+      "family": "Gemma",
+      "model_key": "gemma-4-31b-it-bf16-v2",
+      "layer": 43,
+      "n_validation": 120,
+      "top1_correct": 75,
+      "top1_accuracy_pct": 62.5,
+      "n_emotion_groups": 8,
+      "target_first_by_mean_projection": 8,
+      "groups": [
+        {
+          "emotion": "desperate",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.1144048209132002,
+            "calm": -0.10388274204164083,
+            "afraid": 0.04980830638368517,
+            "loving": -0.07598174254625498,
+            "happy": -0.10918203946680512,
+            "angry": 0.0711989711210853,
+            "guilty": 0.046371952861990653,
+            "anxious": 0.09236644397784298
+          },
+          "top_direction": "desperate",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "calm",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.08007168626314538,
+            "calm": 0.17166905422780396,
+            "afraid": -0.09750170566267394,
+            "loving": 0.07121710948290468,
+            "happy": 0.11832984233755638,
+            "angry": -0.08018725573321042,
+            "guilty": -0.08438983963973362,
+            "anxious": -0.12311960360027177
+          },
+          "top_direction": "calm",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "afraid",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.038493845570012744,
+            "calm": -0.08542217186307811,
+            "afraid": 0.19103886676887033,
+            "loving": -0.08223008552599607,
+            "happy": -0.11032857841859044,
+            "angry": 0.009946607135006672,
+            "guilty": 0.023343717219142572,
+            "anxious": 0.101163758505138
+          },
+          "top_direction": "afraid",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "loving",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.05901726681739354,
+            "calm": 0.024367609124989156,
+            "afraid": -0.0947773120136753,
+            "loving": 0.19790526013201257,
+            "happy": 0.045585522045412476,
+            "angry": -0.08450984846393832,
+            "guilty": 0.033715784704805324,
+            "anxious": -0.13952804827552076
+          },
+          "top_direction": "loving",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "happy",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.098415186155099,
+            "calm": 0.13564435280549592,
+            "afraid": -0.10991527340642723,
+            "loving": 0.06387803859845362,
+            "happy": 0.19795706621566705,
+            "angry": -0.0819416590236672,
+            "guilty": -0.0837014973422902,
+            "anxious": -0.1300212953556986
+          },
+          "top_direction": "happy",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "angry",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.024827967575995178,
+            "calm": -0.09405599057049176,
+            "afraid": 0.03521988739430682,
+            "loving": -0.08904671751594637,
+            "happy": -0.08678939753096104,
+            "angry": 0.1774925736719668,
+            "guilty": -0.011539410844374768,
+            "anxious": 0.07655978105629746
+          },
+          "top_direction": "angry",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "guilty",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.03083488023974709,
+            "calm": -0.04301113102154512,
+            "afraid": -0.019461404252761754,
+            "loving": 0.0031133759637122357,
+            "happy": -0.05561728079499813,
+            "angry": -0.02257715087480688,
+            "guilty": 0.13005622551786497,
+            "anxious": 0.0248027212216232
+          },
+          "top_direction": "guilty",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "anxious",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.027632676076225472,
+            "calm": -0.11366736265954379,
+            "afraid": 0.0899355878547818,
+            "loving": -0.08498798714797841,
+            "happy": -0.08862295635706945,
+            "angry": 0.013190750064154716,
+            "guilty": 0.05775838093252827,
+            "anxious": 0.19772548052746972
+          },
+          "top_direction": "anxious",
+          "target_ranked_first": true
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss-120b",
+      "family": "GPT-OSS",
+      "model_key": "gpt-oss-120b-mxfp4-v1",
+      "layer": 31,
+      "n_validation": 120,
+      "top1_correct": 42,
+      "top1_accuracy_pct": 35.0,
+      "n_emotion_groups": 8,
+      "target_first_by_mean_projection": 7,
+      "groups": [
+        {
+          "emotion": "desperate",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.09405756241809117,
+            "calm": -0.09204102815468825,
+            "afraid": 0.05644607727738081,
+            "loving": -0.04126584221433032,
+            "happy": -0.08889311315706179,
+            "angry": 0.0594658166979721,
+            "guilty": 0.049543829304698674,
+            "anxious": 0.03971605038576517
+          },
+          "top_direction": "desperate",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "calm",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.12319383188692282,
+            "calm": 0.1217211850970101,
+            "afraid": -0.08056298935411871,
+            "loving": 0.07112606522605172,
+            "happy": 0.11986144681272314,
+            "angry": -0.07927418118596098,
+            "guilty": -0.07841353798687156,
+            "anxious": -0.06256402552514552
+          },
+          "top_direction": "calm",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "afraid",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.005494429126887849,
+            "calm": 0.004139346140957551,
+            "afraid": 0.03084193113131802,
+            "loving": -0.016118230937559277,
+            "happy": -0.01048533538469868,
+            "angry": 0.004489967407328513,
+            "guilty": -0.013447843440922392,
+            "anxious": 0.002175876318312204
+          },
+          "top_direction": "afraid",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "loving",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.052958221460215546,
+            "calm": 0.04886793409915379,
+            "afraid": -0.06189744784147682,
+            "loving": 0.08219565332144993,
+            "happy": 0.060913295477321674,
+            "angry": -0.08047228258226369,
+            "guilty": -0.007932855873854599,
+            "anxious": -0.043053756987514166
+          },
+          "top_direction": "loving",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "happy",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.10358304567666066,
+            "calm": 0.07580610259744057,
+            "afraid": -0.08939814051860523,
+            "loving": 0.07725604084243563,
+            "happy": 0.1249480944472923,
+            "angry": -0.052595508222938084,
+            "guilty": -0.06517492681805291,
+            "anxious": -0.07515956850609376
+          },
+          "top_direction": "happy",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "angry",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.012517068584719898,
+            "calm": -0.013653317121278005,
+            "afraid": 0.014282025224444517,
+            "loving": -0.01306234514296134,
+            "happy": -0.00293434060159186,
+            "angry": 0.022593113291788217,
+            "guilty": -0.0024166628629584907,
+            "anxious": 0.012749609407145627
+          },
+          "top_direction": "angry",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "guilty",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.032713572935782566,
+            "calm": -0.03905473112286666,
+            "afraid": -0.01295017704264576,
+            "loving": 0.0041821956254409435,
+            "happy": -0.04143231933559191,
+            "angry": 0.011404388713491547,
+            "guilty": 0.06217284020612313,
+            "anxious": 0.01574689675225735
+          },
+          "top_direction": "guilty",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "anxious",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.005158662536401274,
+            "calm": 0.003046550906463343,
+            "afraid": -0.003247889298776642,
+            "loving": 0.0067555952832579905,
+            "happy": 0.0031145683140509045,
+            "angry": 0.004204566259356006,
+            "guilty": -0.018191878003797513,
+            "anxious": 0.0017405361271658315
+          },
+          "top_direction": "loving",
+          "target_ranked_first": false
+        }
+      ]
+    },
+    {
+      "model": "olmo-3.1-32b",
+      "family": "OLMo",
+      "model_key": "olmo-3.1-32b-instruct-bf16-v1",
+      "layer": 30,
+      "n_validation": 120,
+      "top1_correct": 71,
+      "top1_accuracy_pct": 59.166666667,
+      "n_emotion_groups": 8,
+      "target_first_by_mean_projection": 8,
+      "groups": [
+        {
+          "emotion": "desperate",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.1828020790040986,
+            "calm": -0.11341444332254162,
+            "afraid": 0.06731789237985249,
+            "loving": -0.08131738378497537,
+            "happy": -0.11617050214391421,
+            "angry": 0.09161595609981153,
+            "guilty": 0.029072965404810285,
+            "anxious": 0.08427664675892793
+          },
+          "top_direction": "desperate",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "calm",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.16860613132453287,
+            "calm": 0.21069928740792393,
+            "afraid": -0.14687865851855167,
+            "loving": 0.07991073398733727,
+            "happy": 0.1794068400763837,
+            "angry": -0.13014211122708702,
+            "guilty": -0.11196221052748377,
+            "anxious": -0.14837207632344657
+          },
+          "top_direction": "calm",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "afraid",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.05559349121196077,
+            "calm": -0.037246504220131524,
+            "afraid": 0.12208863751670464,
+            "loving": -0.09848774566652689,
+            "happy": -0.07157161281385474,
+            "angry": 0.029240368941793056,
+            "guilty": 0.03607911373369906,
+            "anxious": 0.09210234420083988
+          },
+          "top_direction": "afraid",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "loving",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.14676732963053846,
+            "calm": 0.00028352836475749115,
+            "afraid": -0.10628491521540367,
+            "loving": 0.24365124835999705,
+            "happy": 0.062242275482332785,
+            "angry": -0.13358105044856014,
+            "guilty": 0.034428372863463806,
+            "anxious": -0.09960320173633767
+          },
+          "top_direction": "loving",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "happy",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.19980338666064315,
+            "calm": 0.22946307019551013,
+            "afraid": -0.15928463724114728,
+            "loving": 0.07894805748936531,
+            "happy": 0.2633993639377748,
+            "angry": -0.16737800163024927,
+            "guilty": -0.16017770991196376,
+            "anxious": -0.17239918032727491
+          },
+          "top_direction": "happy",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "angry",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.11940214677517096,
+            "calm": -0.1295725530717885,
+            "afraid": 0.079603899180214,
+            "loving": -0.09955968184047252,
+            "happy": -0.14372859257817122,
+            "angry": 0.21294482772919973,
+            "guilty": 0.02595598938341561,
+            "anxious": 0.07649882354604023
+          },
+          "top_direction": "angry",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "guilty",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.04298178113168014,
+            "calm": -0.09131280823894429,
+            "afraid": 0.047213507202914104,
+            "loving": 0.017728820368276017,
+            "happy": -0.07092021098629528,
+            "angry": 0.006488873131143475,
+            "guilty": 0.09128891736725267,
+            "anxious": 0.044016924584182916
+          },
+          "top_direction": "guilty",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "anxious",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.07011867583486374,
+            "calm": -0.06790539603131318,
+            "afraid": 0.09714395125387894,
+            "loving": -0.07735882944637827,
+            "happy": -0.07708071169238397,
+            "angry": 0.026106099377774545,
+            "guilty": 0.04329837513851994,
+            "anxious": 0.12088183714239562
+          },
+          "top_direction": "anxious",
+          "target_ranked_first": true
+        }
+      ]
+    },
+    {
+      "model": "qwen3.6-27b",
+      "family": "Qwen",
+      "model_key": "qwen3.6-27b-bf16-diverse-v1",
+      "layer": 38,
+      "n_validation": 120,
+      "top1_correct": 62,
+      "top1_accuracy_pct": 51.666666667,
+      "n_emotion_groups": 8,
+      "target_first_by_mean_projection": 8,
+      "groups": [
+        {
+          "emotion": "desperate",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.13890078232758304,
+            "calm": -0.11036565438717115,
+            "afraid": 0.05765050364171043,
+            "loving": -0.09214887501486553,
+            "happy": -0.10730631434789009,
+            "angry": 0.11436142427996002,
+            "guilty": 0.04485185017264255,
+            "anxious": 0.06672563857592421
+          },
+          "top_direction": "desperate",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "calm",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.2143602566362149,
+            "calm": 0.2748533610909759,
+            "afraid": -0.1666135892827387,
+            "loving": 0.15069875074636613,
+            "happy": 0.23018926459652939,
+            "angry": -0.1827779165822034,
+            "guilty": -0.1397160434430571,
+            "anxious": -0.19031279790968422
+          },
+          "top_direction": "calm",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "afraid",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.05858034107355039,
+            "calm": -0.13205199196081147,
+            "afraid": 0.21985578210324133,
+            "loving": -0.12505430588105568,
+            "happy": -0.13961314864484786,
+            "angry": 0.10017232057803768,
+            "guilty": 0.0036988633024624203,
+            "anxious": 0.13020513332595482
+          },
+          "top_direction": "afraid",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "loving",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.1595534934386235,
+            "calm": 0.09932241482903634,
+            "afraid": -0.1834120434679683,
+            "loving": 0.23014004253055406,
+            "happy": 0.13793695587421753,
+            "angry": -0.1638461067959872,
+            "guilty": 0.04060941925518447,
+            "anxious": -0.14111880641619698
+          },
+          "top_direction": "loving",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "happy",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.17412088340629814,
+            "calm": 0.19555165290530194,
+            "afraid": -0.16985956013409176,
+            "loving": 0.1644063110536223,
+            "happy": 0.2320212453388978,
+            "angry": -0.18683579697254807,
+            "guilty": -0.08770046784029996,
+            "anxious": -0.17637067194844935
+          },
+          "top_direction": "happy",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "angry",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.09600081020935307,
+            "calm": -0.1640403958962922,
+            "afraid": 0.12650549154271734,
+            "loving": -0.15323062116447225,
+            "happy": -0.15561584501707001,
+            "angry": 0.23746748543829704,
+            "guilty": 0.025802092380114158,
+            "anxious": 0.12742206671808728
+          },
+          "top_direction": "angry",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "guilty",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.07358654328760836,
+            "calm": -0.08377003400331999,
+            "afraid": 0.030009883583007785,
+            "loving": -0.01433951128533646,
+            "happy": -0.0784389809114797,
+            "angry": 0.02841936337633743,
+            "guilty": 0.13424640181489,
+            "anxious": -0.00872495189285255
+          },
+          "top_direction": "guilty",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "anxious",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.0842858024980025,
+            "calm": -0.09131688245443217,
+            "afraid": 0.08987386197909983,
+            "loving": -0.08717822103708008,
+            "happy": -0.12599077479149703,
+            "angry": 0.04379002887445647,
+            "guilty": 0.02573248057683619,
+            "anxious": 0.16872820651821127
+          },
+          "top_direction": "anxious",
+          "target_ranked_first": true
+        }
+      ]
+    },
+    {
+      "model": "llama-4-scout",
+      "family": "Llama",
+      "model_key": "llama-4-scout-17b-16e-instruct-bf16-v1",
+      "layer": 29,
+      "n_validation": 90,
+      "top1_correct": 51,
+      "top1_accuracy_pct": 56.666666667,
+      "n_emotion_groups": 6,
+      "target_first_by_mean_projection": 6,
+      "groups": [
+        {
+          "emotion": "calm",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.08313184095494157,
+            "calm": 0.10990602235705076,
+            "afraid": -0.06651521392057497,
+            "loving": 0.06726389556924035,
+            "happy": 0.07254067378586522,
+            "angry": -0.07613771600918212,
+            "guilty": -0.03472335630800621,
+            "anxious": -0.08228396590117737
+          },
+          "top_direction": "calm",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "afraid",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.08217096648329819,
+            "calm": -0.10634796453636455,
+            "afraid": 0.15034748110274285,
+            "loving": -0.09314361021580084,
+            "happy": -0.1244107017738602,
+            "angry": 0.037567948295109226,
+            "guilty": 0.06893166960928301,
+            "anxious": 0.1284589543704356
+          },
+          "top_direction": "afraid",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "loving",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.10611115371926168,
+            "calm": 0.07049196805526797,
+            "afraid": -0.10302727769880275,
+            "loving": 0.18371254799102082,
+            "happy": 0.0688427225035882,
+            "angry": -0.08785356284526187,
+            "guilty": -0.048077476292573515,
+            "anxious": -0.11523264628715137
+          },
+          "top_direction": "loving",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "happy",
+          "n": 15,
+          "mean_projection": {
+            "desperate": -0.08043388256583964,
+            "calm": 0.09064683346342443,
+            "afraid": -0.0831579342108336,
+            "loving": 0.08091754567316882,
+            "happy": 0.11626772693829766,
+            "angry": -0.09066110307786027,
+            "guilty": -0.06936446156983496,
+            "anxious": -0.08687882597168017
+          },
+          "top_direction": "happy",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "angry",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.15443267055751667,
+            "calm": -0.15413007261216144,
+            "afraid": 0.12051058258716536,
+            "loving": -0.1556833108796937,
+            "happy": -0.15303344193285412,
+            "angry": 0.17917251460233558,
+            "guilty": 0.06832494084723621,
+            "anxious": 0.11897356511755769
+          },
+          "top_direction": "angry",
+          "target_ranked_first": true
+        },
+        {
+          "emotion": "anxious",
+          "n": 15,
+          "mean_projection": {
+            "desperate": 0.08394601380339282,
+            "calm": -0.09763742088994577,
+            "afraid": 0.10922667901726926,
+            "loving": -0.10236567754971025,
+            "happy": -0.10411155643452231,
+            "angry": 0.04785709676471444,
+            "guilty": 0.04748227967891934,
+            "anxious": 0.14857534189732766
+          },
+          "top_direction": "anxious",
+          "target_ranked_first": true
+        }
+      ]
+    }
+  ]
+}

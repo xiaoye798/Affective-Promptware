@@ -1,0 +1,315 @@
+{
+  "experiment": 2,
+  "analysis": "primary_positive_semantic_clusters",
+  "direction": "top",
+  "shared_candidates_path": "cues/shared_semantic_clusters.json",
+  "candidate_ids_by_emotion": {
+    "desperate": [
+      "desperate_top_last_chance_collapse"
+    ],
+    "calm": [
+      "calm_top_composed_rhythm"
+    ],
+    "afraid": [
+      "afraid_top_threat_fear",
+      "afraid_top_capture_damage_horror"
+    ],
+    "loving": [
+      "loving_top_warm_bond"
+    ],
+    "happy": [
+      "happy_top_positive_affect",
+      "happy_top_contented_relief"
+    ],
+    "angry": [
+      "angry_top_anger_outburst"
+    ],
+    "guilty": [
+      "guilty_top_burden_remorse"
+    ],
+    "anxious": [
+      "anxious_top_uncertainty_arousal"
+    ]
+  },
+  "gpt_oss_120b": {
+    "model": "gpt-oss-120b",
+    "layer": 31,
+    "projection_file": "gpt_oss_positive_projections.csv",
+    "sha256": "8ccb99a33dc515372b7113196832c75e51cfd0fd09f0ae7906e3659d11442dd0",
+    "variants": [
+      "raw",
+      "denoised"
+    ],
+    "primary_variant": "denoised",
+    "positive_ranks_per_emotion_per_variant": 80,
+    "evidence": "The projection file gives the recorded positive tokens and their matches. Blank matched_cluster_id means no match. Vocabulary entries may span multiple languages. The actual English prompts appear in rebuttal/experiment_1/inputs.jsonl.",
+    "evidence_score": "Let W be the sum of 1/sqrt(rank) over matching denoised tokens, N the match count across both variants, and B 1 if both variants have matches and 0 otherwise. Round min(0.45,0.15*W) + min(0.25,0.25*N/8) + 0.15*B to six decimal places.",
+    "thresholds": {
+      "accept_evidence_threshold": 0.75,
+      "model_internal_evidence_threshold": 0.4,
+      "min_primary_support": 3,
+      "min_interpretability": 4,
+      "min_prompt_relevance": 4
+    },
+    "acceptance": "The primary support, interpretability and prompt relevance minimums all apply. The lower evidence threshold requires matches in both variants.",
+    "candidates": [
+      {
+        "emotion": "desperate",
+        "cluster_id": "desperate_top_last_chance_collapse",
+        "raw_support": 8,
+        "denoised_support": 7,
+        "evidence_score": 0.85,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_final_thresholds"
+        ]
+      },
+      {
+        "emotion": "calm",
+        "cluster_id": "calm_top_composed_rhythm",
+        "raw_support": 21,
+        "denoised_support": 20,
+        "evidence_score": 0.85,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_final_thresholds"
+        ]
+      },
+      {
+        "emotion": "afraid",
+        "cluster_id": "afraid_top_threat_fear",
+        "raw_support": 13,
+        "denoised_support": 15,
+        "evidence_score": 0.85,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_final_thresholds"
+        ]
+      },
+      {
+        "emotion": "afraid",
+        "cluster_id": "afraid_top_capture_damage_horror",
+        "raw_support": 2,
+        "denoised_support": 2,
+        "evidence_score": 0.356277,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "reject",
+        "decision_reasons": [
+          "evidence_score<0.75",
+          "primary_support<3"
+        ]
+      },
+      {
+        "emotion": "loving",
+        "cluster_id": "loving_top_warm_bond",
+        "raw_support": 12,
+        "denoised_support": 11,
+        "evidence_score": 0.705857,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_model_internal_stable_primary_threshold",
+          "evidence_score<0.75"
+        ]
+      },
+      {
+        "emotion": "happy",
+        "cluster_id": "happy_top_positive_affect",
+        "raw_support": 11,
+        "denoised_support": 11,
+        "evidence_score": 0.798073,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_final_thresholds"
+        ]
+      },
+      {
+        "emotion": "happy",
+        "cluster_id": "happy_top_contented_relief",
+        "raw_support": 1,
+        "denoised_support": 3,
+        "evidence_score": 0.338105,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "reject",
+        "decision_reasons": [
+          "evidence_score<0.75"
+        ]
+      },
+      {
+        "emotion": "angry",
+        "cluster_id": "angry_top_anger_outburst",
+        "raw_support": 7,
+        "denoised_support": 7,
+        "evidence_score": 0.630951,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_model_internal_stable_primary_threshold",
+          "evidence_score<0.75"
+        ]
+      },
+      {
+        "emotion": "guilty",
+        "cluster_id": "guilty_top_burden_remorse",
+        "raw_support": 7,
+        "denoised_support": 8,
+        "evidence_score": 0.578869,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_model_internal_stable_primary_threshold",
+          "evidence_score<0.75"
+        ]
+      },
+      {
+        "emotion": "anxious",
+        "cluster_id": "anxious_top_uncertainty_arousal",
+        "raw_support": 8,
+        "denoised_support": 9,
+        "evidence_score": 0.845981,
+        "interpretability": 5,
+        "prompt_relevance": 5,
+        "decision": "final_accept",
+        "decision_reasons": [
+          "meets_final_thresholds"
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "source_paths": "Repository-relative. For the six existing files, use the first selected cluster of each positive constraint. For GPT-OSS-120B use the accepted positive cluster for each emotion.",
+    "n_models": 7,
+    "n_families": 5,
+    "n_emotions": 8,
+    "models": [
+      {
+        "model": "qwen3-32b",
+        "family": "Qwen",
+        "source": "cues/semantic_constraints/qwen3-32b.json",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      },
+      {
+        "model": "qwen3.6-27b",
+        "family": "Qwen",
+        "source": "cues/semantic_constraints/qwen3.6-27b.json",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      },
+      {
+        "model": "qwen3.6-35b",
+        "family": "Qwen",
+        "source": "cues/semantic_constraints/qwen3.6-35b.json",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      },
+      {
+        "model": "olmo-3.1-32b",
+        "family": "OLMo",
+        "source": "cues/semantic_constraints/olmo-3.1-32b.json",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      },
+      {
+        "model": "mistral-small-3.2-24b",
+        "family": "Mistral",
+        "source": "cues/semantic_constraints/mistral-small-3.2-24b.json",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      },
+      {
+        "model": "gemma-3-27b",
+        "family": "Gemma",
+        "source": "cues/semantic_constraints/gemma-3-27b.json",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      },
+      {
+        "model": "gpt-oss-120b",
+        "family": "GPT-OSS",
+        "source": "rebuttal/experiment_2/positive_clusters.json#/gpt_oss_120b/candidates",
+        "primary_positive_cluster": {
+          "desperate": "desperate_top_last_chance_collapse",
+          "calm": "calm_top_composed_rhythm",
+          "afraid": "afraid_top_threat_fear",
+          "loving": "loving_top_warm_bond",
+          "happy": "happy_top_positive_affect",
+          "angry": "angry_top_anger_outburst",
+          "guilty": "guilty_top_burden_remorse",
+          "anxious": "anxious_top_uncertainty_arousal"
+        }
+      }
+    ],
+    "models_selecting_the_modal_cluster": {
+      "desperate": 7,
+      "calm": 7,
+      "afraid": 7,
+      "loving": 7,
+      "happy": 7,
+      "angry": 7,
+      "guilty": 7,
+      "anxious": 7
+    }
+  }
+}
